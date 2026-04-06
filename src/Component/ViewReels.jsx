@@ -10,10 +10,16 @@ function ViewReels() {
   const [comments, setComments] = useState({});
 
   const user = JSON.parse(localStorage.getItem("user"));
+  const token = localStorage.getItem("token");
+  const axiosConfig = {
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  };
 
   useEffect(() => {
     axios
-      .get("http://localhost:8000/api/reels")
+      .get("http://localhost:8000/api/reels",axiosConfig)
       .then((res) => {
         setReels(res.data);
         const initLikes = {};
@@ -32,8 +38,7 @@ function ViewReels() {
   const handleLike = async (id) => {
     try {
       await axios.post(`http://localhost:8000/api/${id}/like`, {
-        userId: user._id,
-      });
+        userId: user._id},axiosConfig);
 
       setLikes((prev) => ({
         ...prev,
@@ -67,9 +72,7 @@ function ViewReels() {
 
     try {
       await axios.post(`http://localhost:8000/api/${id}/comment`, {
-        userId: user._id,
-        text,
-      });
+        userId: user._id,text},axiosConfig);
 
       setComments((prev) => ({
         ...prev,

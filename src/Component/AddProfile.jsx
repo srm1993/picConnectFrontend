@@ -5,7 +5,7 @@ function AddProfile() {
   const [profilePicture, setProfilePicture] = useState(null);
   const [preview, setPreview] = useState(null);
   const [uploadedImage, setUploadedImage] = useState(null);
-
+  const token=localStorage.getItem('token');
   const user = JSON.parse(localStorage.getItem("user"));
   const userId = user._id;
 
@@ -23,7 +23,7 @@ function AddProfile() {
 
     try {
       const result = await axios.post("http://localhost:8000/api/addProfile", formData, {
-        headers: { "Content-Type": "multipart/form-data" },
+        headers: { "Content-Type": "multipart/form-data", "Authorization": `Bearer ${token}` },
       });
 
       alert(result.data.message);

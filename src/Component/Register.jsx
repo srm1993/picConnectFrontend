@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import axios from "axios";
 import { Link } from "react-router-dom";
+import logo from "../assets/logo.png"; // 🔁 change path if needed
 
 function Register() {
   const [formData, setFormData] = useState({
@@ -38,8 +39,10 @@ function Register() {
   return (
     <div style={styles.container}>
       <div style={styles.card}>
-        {/* Instagram Logo */}
-        <h1 style={styles.logo}>Instagram</h1>
+        
+        {/* 🔥 Logo + Project Name */}
+        <img src={logo} alt="picConnect Logo" style={styles.logoImg} />
+        <h2 style={styles.projectName}>picConnect</h2>
 
         <form onSubmit={handleSubmit} style={styles.form}>
           <input
@@ -51,6 +54,7 @@ function Register() {
             required
             style={styles.input}
           />
+
           <input
             type="email"
             name="email"
@@ -60,6 +64,7 @@ function Register() {
             required
             style={styles.input}
           />
+
           <input
             type="password"
             name="password"
@@ -69,6 +74,7 @@ function Register() {
             required
             style={styles.input}
           />
+
           <button type="submit" style={styles.button}>
             Sign Up
           </button>
@@ -79,14 +85,17 @@ function Register() {
 
       <div style={styles.loginBox}>
         <p>
-          Have an account? <Link to="/" style={styles.link}>Log in</Link>
+          Have an account?{" "}
+          <Link to="/" style={styles.link}>
+            Log in
+          </Link>
         </p>
       </div>
     </div>
   );
 }
 
-// Inline styles (Instagram-like design)
+// ✅ Styles
 const styles = {
   container: {
     display: "flex",
@@ -95,6 +104,7 @@ const styles = {
     marginTop: "50px",
     fontFamily: "Arial, sans-serif",
   },
+
   card: {
     width: "350px",
     border: "1px solid #dbdbdb",
@@ -102,16 +112,27 @@ const styles = {
     background: "#fff",
     textAlign: "center",
   },
-  logo: {
-    fontFamily: "'Billabong', cursive",
-    fontSize: "48px",
-    marginBottom: "30px",
+
+  logoImg: {
+    width: "120px",
+    marginBottom: "10px",
   },
+
+  projectName: {
+    fontSize: "28px",
+    fontWeight: "bold",
+    background: "linear-gradient(45deg, #007bff, #00c6ff)",
+    WebkitBackgroundClip: "text",
+    WebkitTextFillColor: "transparent",
+    marginBottom: "20px",
+  },
+
   form: {
     display: "flex",
     flexDirection: "column",
     gap: "10px",
   },
+
   input: {
     padding: "10px",
     fontSize: "14px",
@@ -119,6 +140,7 @@ const styles = {
     border: "1px solid #dbdbdb",
     background: "#fafafa",
   },
+
   button: {
     marginTop: "10px",
     padding: "8px",
@@ -130,6 +152,7 @@ const styles = {
     color: "#fff",
     cursor: "pointer",
   },
+
   loginBox: {
     marginTop: "15px",
     width: "350px",
@@ -138,11 +161,13 @@ const styles = {
     textAlign: "center",
     background: "#fff",
   },
+
   link: {
     color: "#3897f0",
     textDecoration: "none",
     fontWeight: "bold",
   },
+
   message: {
     marginTop: "15px",
     color: "green",

@@ -13,10 +13,11 @@ function UploadReel() {
     formData.append("userId", user._id);
     formData.append("reel", reel);
     formData.append("caption", caption);
+    const token = localStorage.getItem("token");
 
     try {
       const res = await axios.post("http://localhost:8000/api/uploadReel", formData, {
-        headers: { "Content-Type": "multipart/form-data" },
+        headers: { "Content-Type": "multipart/form-data",'Authorization': `Bearer ${token}` },
       });
       alert(res.data.message);
       setReel(null);

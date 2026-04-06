@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import axios from "axios";
-
+import logo from "../assets/logo.png";
 function Login() {
     const [formData, setFormData] = useState({
         email: "",
@@ -25,6 +25,7 @@ function Login() {
             const res = await axios.post("http://localhost:8000/api/login", formData);
             alert(res.data.message);
             localStorage.setItem("user", JSON.stringify(res.data.user));
+            localStorage.setItem("token", res.data.token);
             window.location.href = "/dashboard";
         } catch (err) {
             if (err.response) {
@@ -38,8 +39,10 @@ function Login() {
     return (
         <div style={styles.container}>
             <div style={styles.card}>
-                {/* Instagram Logo */}
-                <h1 style={styles.logo}>Instagram</h1>
+
+                {/* 🔥 Logo + Project Name */}
+                <img src={logo} alt="picConnect Logo" style={styles.logoImg} />
+                <h2 style={styles.projectName}>picConnect</h2>
 
                 <form onSubmit={handleSubmit} style={styles.form}>
                     <input
@@ -51,6 +54,7 @@ function Login() {
                         required
                         style={styles.input}
                     />
+
                     <input
                         type="password"
                         name="password"
@@ -60,22 +64,13 @@ function Login() {
                         required
                         style={styles.input}
                     />
+
                     <button type="submit" style={styles.button}>
                         Log In
                     </button>
                 </form>
 
                 {message && <p style={styles.message}>{message}</p>}
-
-                {/* <div style={styles.divider}>OR</div>
-
-        <a href="#" style={styles.fbLogin}>
-          Log in with Facebook
-        </a>
-
-        <a href="#" style={styles.forgotPassword}>
-          Forgot password?
-        </a> */}
             </div>
 
             <div style={styles.signupBox}>
@@ -88,7 +83,7 @@ function Login() {
     );
 }
 
-// Styles similar to Instagram login
+// ✅ Styles
 const styles = {
     container: {
         display: "flex",
@@ -97,6 +92,7 @@ const styles = {
         marginTop: "50px",
         fontFamily: "Arial, sans-serif",
     },
+
     card: {
         width: "350px",
         border: "1px solid #dbdbdb",
@@ -104,16 +100,27 @@ const styles = {
         background: "#fff",
         textAlign: "center",
     },
-    logo: {
-        fontFamily: "'Billabong', cursive",
-        fontSize: "48px",
-        marginBottom: "30px",
+
+    logoImg: {
+        width: "120px",
+        marginBottom: "10px",
     },
+
+    projectName: {
+        fontSize: "28px",
+        fontWeight: "bold",
+        background: "linear-gradient(45deg, #007bff, #00c6ff)",
+        WebkitBackgroundClip: "text",
+        WebkitTextFillColor: "transparent",
+        marginBottom: "20px",
+    },
+
     form: {
         display: "flex",
         flexDirection: "column",
         gap: "10px",
     },
+
     input: {
         padding: "10px",
         fontSize: "14px",
@@ -121,6 +128,7 @@ const styles = {
         border: "1px solid #dbdbdb",
         background: "#fafafa",
     },
+
     button: {
         marginTop: "10px",
         padding: "8px",
@@ -132,25 +140,7 @@ const styles = {
         color: "#fff",
         cursor: "pointer",
     },
-    divider: {
-        margin: "20px 0",
-        fontSize: "12px",
-        color: "#999",
-    },
-    fbLogin: {
-        display: "block",
-        color: "#385185",
-        fontWeight: "bold",
-        textDecoration: "none",
-        marginBottom: "10px",
-    },
-    forgotPassword: {
-        display: "block",
-        fontSize: "12px",
-        color: "#00376b",
-        textDecoration: "none",
-        marginTop: "10px",
-    },
+
     signupBox: {
         marginTop: "15px",
         width: "350px",
@@ -159,11 +149,13 @@ const styles = {
         textAlign: "center",
         background: "#fff",
     },
+
     link: {
         color: "#3897f0",
         textDecoration: "none",
         fontWeight: "bold",
     },
+
     message: {
         marginTop: "15px",
         color: "red",

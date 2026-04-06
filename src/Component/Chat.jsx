@@ -11,14 +11,19 @@ function Chat() {
   const [chat, setChat] = useState([]);
   const [message, setMessage] = useState("");
   const chatEndRef = useRef(null);
-
+  const token = localStorage.getItem("token");
+  const axiosConfig = {
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  };
   // join socket
   useEffect(() => {
     socket.emit("join", currentUser._id);
 
     // Fetch followers of current user
     axios
-      .get(`http://localhost:8000/api/followers/${currentUser._id}`)
+      .get(`http://localhost:8000/api/followers/${currentUser._id}`,axiosConfig)
       .then((res) => setFollowers(res.data))
       .catch((err) => console.error(err));
   }, [currentUser._id]);
@@ -30,7 +35,7 @@ function Chat() {
     // Fetch chat history
     axios
       .get(
-        `http://localhost:8000/api/messages/${currentUser._id}/${selectedFollower._id}`
+        `http://localhost:8000/api/messages/${currentUser._id}/${selectedFollower._id}`,axiosConfig
       )
       .then((res) => setChat(res.data))
       .catch((err) => console.error(err));

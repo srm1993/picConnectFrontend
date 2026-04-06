@@ -7,16 +7,30 @@ function DashBoard() {
   const [currentUser, setCurrentUser] = useState(
     JSON.parse(localStorage.getItem("user"))
   );
+  
+
   const [editingPostId, setEditingPostId] = useState(null);
   const [newCaption, setNewCaption] = useState("");
 
+  // 👇 axios config with token
+  const token = localStorage.getItem("token");
+  const axiosConfig = {
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  };
+
   useEffect(() => {
     fetchPosts();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const fetchPosts = async () => {
     try {
-      const res = await axios.get("http://localhost:8000/api/posts");
+      const res = await axios.get(
+        "http://localhost:8000/api/posts",
+        axiosConfig
+      );
       setPosts(res.data);
     } catch (err) {
       console.error(err);
@@ -25,9 +39,11 @@ function DashBoard() {
 
   const handleLike = async (postId) => {
     try {
-      await axios.put(`http://localhost:8000/api/posts/${postId}/like`, {
-        userId: currentUser._id,
-      });
+      await axios.put(
+        `http://localhost:8000/api/posts/${postId}/like`,
+        { userId: currentUser._id },
+        axiosConfig
+      );
       fetchPosts();
     } catch (err) {
       console.error(err);
@@ -36,10 +52,11 @@ function DashBoard() {
 
   const handleComment = async (postId, text) => {
     try {
-      await axios.post(`http://localhost:8000/api/posts/${postId}/comment`, {
-        userId: currentUser._id,
-        text,
-      });
+      await axios.post(
+        `http://localhost:8000/api/posts/${postId}/comment`,
+        { userId: currentUser._id, text },
+        axiosConfig
+      );
       fetchPosts();
     } catch (err) {
       console.error(err);
@@ -51,6 +68,7 @@ function DashBoard() {
       await axios.delete(
         `http://localhost:8000/api/posts/${postId}/comment/${commentId}`,
         {
+          ...axiosConfig,
           data: { userId: currentUser._id },
         }
       );
@@ -64,10 +82,14 @@ function DashBoard() {
     try {
       const isFollowing = currentUser.following.includes(followUserId);
 
-      await axios.post("http://localhost:8000/api/users/follow", {
-        userId: currentUser._id,
-        followId: followUserId,
-      });
+      await axios.post(
+        "http://localhost:8000/api/users/follow",
+        {
+          userId: currentUser._id,
+          followId: followUserId,
+        },
+        axiosConfig
+      );
 
       let updatedUser;
       if (isFollowing) {
@@ -102,10 +124,11 @@ function DashBoard() {
 
   const saveCaption = async (postId) => {
     try {
-      await axios.put(`http://localhost:8000/api/posts/${postId}/caption`, {
-        userId: currentUser._id,
-        caption: newCaption,
-      });
+      await axios.put(
+        `http://localhost:8000/api/posts/${postId}/caption`,
+        { userId: currentUser._id, caption: newCaption },
+        axiosConfig
+      );
       setEditingPostId(null);
       setNewCaption("");
       fetchPosts();

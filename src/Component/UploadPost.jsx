@@ -7,7 +7,7 @@ function UploadPost() {
   const [image, setImage] = useState(null);
   const [preview, setPreview] = useState(null);
   const [message, setMessage] = useState("");
-
+  const token = localStorage.getItem("token");
   // Handle image selection
   const handleImageChange = (e) => {
     const file = e.target.files[0];
@@ -35,7 +35,7 @@ function UploadPost() {
 
       const res = await axios.post("http://localhost:8000/api/posts", formData, {
         headers: {
-          "Content-Type": "multipart/form-data",
+          "Content-Type": "multipart/form-data",'Authorization': `Bearer ${token}`
         },
       });
 

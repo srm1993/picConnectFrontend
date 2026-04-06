@@ -1,7 +1,8 @@
 import { Link } from "react-router-dom";
-import { FaInstagram, FaPlusSquare, FaVideo, FaCommentDots } from "react-icons/fa";
+import { FaPlusSquare, FaVideo, FaCommentDots } from "react-icons/fa";
 import { AiOutlineUserAdd } from "react-icons/ai";
 import { MdLogout } from "react-icons/md";
+import logo from "./assets/logo.png";
 
 function Header({ isLoggedIn }) {
   const user = JSON.parse(localStorage.getItem("user"));
@@ -18,11 +19,18 @@ function Header({ isLoggedIn }) {
     zIndex: 1000,
   };
 
+  const brandStyle = {
+    display: "flex",
+    alignItems: "center",
+    gap: "10px",
+    textDecoration: "none",
+  };
+
   const navStyle = {
     display: "flex",
     gap: "20px",
     alignItems: "center",
-    fontSize: "22px", // Icon size
+    fontSize: "22px",
     color: "#333",
   };
 
@@ -44,12 +52,10 @@ function Header({ isLoggedIn }) {
 
   return (
     <header style={headerStyle}>
-      {/* Logo / Brand */}
-      <Link
-        to={isLoggedIn ? "/dashboard" : "/"}
-        style={{ display: "flex", alignItems: "center", gap: "10px", textDecoration: "none" }}
-      >
-        {/* Profile Image OR Instagram Logo */}
+      
+      {/* 🔥 Logo + Brand Name */}
+      <Link to={isLoggedIn ? "/dashboard" : "/"} style={brandStyle}>
+        
         {user && user.profilePicture ? (
           <img
             src={`http://localhost:8000/profiles/${user.profilePicture}`}
@@ -63,8 +69,14 @@ function Header({ isLoggedIn }) {
             }}
           />
         ) : (
-          <FaInstagram size={32} color="#e1306c" /> // Instagram icon
+          <img
+            src={logo}
+            alt="picConnect Logo"
+            style={{ width: "40px" }}
+          />
         )}
+
+        <span style={styles.projectName}>picConnect</span>
       </Link>
 
       {/* Navigation */}
@@ -74,18 +86,23 @@ function Header({ isLoggedIn }) {
             <Link to="/addProfile" style={iconStyle} title="Change Profile">
               <AiOutlineUserAdd />
             </Link>
+
             <Link to="/uploadPost" style={iconStyle} title="Upload Post">
               <FaPlusSquare />
             </Link>
+
             <Link to="/uploadReel" style={iconStyle} title="Upload Reels">
               <FaVideo />
             </Link>
+
             <Link to="/viewReels" style={iconStyle} title="Reels">
               🎞️
             </Link>
+
             <Link to="/chat" style={iconStyle} title="Chat">
               <FaCommentDots />
             </Link>
+
             <button
               style={buttonStyle}
               onClick={() => {
@@ -102,8 +119,9 @@ function Header({ isLoggedIn }) {
             <Link to="/register" style={iconStyle} title="Register">
               <AiOutlineUserAdd />
             </Link>
+
             <Link to="/" style={iconStyle} title="Login">
-              <FaInstagram />
+              Login
             </Link>
           </>
         )}
@@ -111,5 +129,16 @@ function Header({ isLoggedIn }) {
     </header>
   );
 }
+
+// ✅ Extra styles
+const styles = {
+  projectName: {
+    fontSize: "20px",
+    fontWeight: "bold",
+    background: "linear-gradient(45deg, #007bff, #00c6ff)",
+    WebkitBackgroundClip: "text",
+    WebkitTextFillColor: "transparent",
+  },
+};
 
 export default Header;
